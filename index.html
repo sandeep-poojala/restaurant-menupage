@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Menu</title>
+
+<style>
+body{
+  font-family: Arial;
+  text-align:center;
+  background: linear-gradient(to right, #ff9966, #ff5e62);
+}
+
+h1{
+  color:white;
+}
+
+button{
+  padding:8px 15px;
+  margin:5px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.filter-btn{
+  background:black;
+  color:white;
+}
+
+.card{
+  background:white;
+  margin:10px;
+  padding:15px;
+  border-radius:10px;
+  width:200px;
+  display:inline-block;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+#recommend{
+  background:white;
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:10px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🍽️ Restaurant Menu</h1>
+
+<!-- Filter Buttons -->
+<button class="filter-btn" onclick="filterMenu('All')">All</button>
+<button class="filter-btn" onclick="filterMenu('Veg')">Veg 🍃</button>
+<button class="filter-btn" onclick="filterMenu('Non-Veg')">Non-Veg 🍗</button>
+<button class="filter-btn" onclick="filterMenu('Dessert')">Desserts 🍰</button>
+<button class="filter-btn" onclick="filterMenu('IceCream')">Ice Creams 🍨</button>
+<button class="filter-btn" onclick="filterMenu('Mocktail')">Mocktails 🍹</button>
+
+<div id="menu"></div>
+
+<h2>🤖 Recommended for you:</h2>
+<div id="recommend">Select a food</div>
+
+<script>
+
+const menu = [
+  // Veg
+  {name:"Paneer Butter Masala", type:"Veg", category:"Indian", price:220},
+  {name:"Veg Biryani", type:"Veg", category:"Indian", price:180},
+  {name:"Pasta", type:"Veg", category:"Italian", price:200},
+
+  // Non-Veg
+  {name:"Chicken Biryani", type:"Non-Veg", category:"Indian", price:250},
+  {name:"Fish Fry", type:"Non-Veg", category:"Seafood", price:300},
+  {name:"Chicken Pizza", type:"Non-Veg", category:"Italian", price:280},
+
+  // Desserts
+  {name:"Gulab Jamun", type:"Dessert", category:"Sweet", price:100},
+  {name:"Chocolate Cake", type:"Dessert", category:"Sweet", price:150},
+
+  // Ice Creams
+  {name:"Vanilla Ice Cream", type:"IceCream", category:"Cold", price:90},
+  {name:"Chocolate Ice Cream", type:"IceCream", category:"Cold", price:120},
+
+  // Mocktails
+  {name:"Mojito", type:"Mocktail", category:"Drink", price:130},
+  {name:"Blue Lagoon", type:"Mocktail", category:"Drink", price:150}
+];
+
+const menuDiv = document.getElementById("menu");
+const recommendDiv = document.getElementById("recommend");
+
+// Display menu
+function displayMenu(items){
+  menuDiv.innerHTML="";
+  items.forEach(item=>{
+    let div=document.createElement("div");
+    div.className="card";
+
+    div.innerHTML=`
+      <h3>${item.name}</h3>
+      <p>${item.type}</p>
+      <p>₹${item.price}</p>
+      <button onclick="recommendFood('${item.name}')">Select</button>
+    `;
+
+    menuDiv.appendChild(div);
+  });
+}
+
+displayMenu(menu);
+
+// Filter function
+function filterMenu(type){
+  if(type==="All"){
+    displayMenu(menu);
+  }else{
+    let filtered=menu.filter(item=>item.type===type);
+    displayMenu(filtered);
+  }
+}
+
+// ML Recommendation
+function recommendFood(name){
+  let selected=menu.find(item=>item.name===name);
+
+  let rec=menu.find(item=>
+    item.category===selected.category &&
+    item.name!==selected.name
+  );
+
+  recommendDiv.innerText = rec ? rec.name : "No recommendation";
+}
+
+</script>
+
+</body>
+</html>
